@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How I Made It — SVGs Are Cool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="instructions-page">
+    <main class="instructions-main">
+        <section class="instruction-section" id="the-basics">
+            <h1>The basics</h1>
+
+            <div class="instruction-copy">
+                <p>An SVG is just code that describes a picture. Because it is code, I can use other code to change how it looks and responds.</p>
+                <p>I drew each circle directly in HTML using an SVG <code>&lt;ellipse&gt;</code>. Then I used CSS to change the circle's color when someone hovers over it.</p>
+                <p>(New to HTML and CSS? This <a href="https://learn.shayhowe.com/html-css/building-your-first-web-page/" target="_blank" rel="noopener noreferrer">guide to building your first web page ↗</a> explains how to set up the files.)</p>
+            </div>
+
+            <div class="code-example" aria-label="A simple SVG hover example">
+                <div class="code-block">
+                    <h2>HTML</h2>
+                    <pre><code>&lt;svg width="100" height="100"&gt;
+  &lt;ellipse class="circle"
+    cx="50" cy="50" rx="30" ry="30" /&gt;
+&lt;/svg&gt;</code></pre>
+                </div>
+
+                <div class="code-block">
+                    <h2>CSS</h2>
+                    <pre><code>.circle {
+  fill: purple;
+}
+
+.circle:hover {
+  fill: blue;
+}</code></pre>
+                </div>
+            </div>
+
+            <a class="back-link" href="index.html#basics">← Back to the circles</a>
+        </section>
+
+        <section class="instruction-section" id="slightly-cooler">
+            <h1>Slightly cooler interactions</h1>
+
+            <div class="instruction-copy">
+                <p>You do not have to type every SVG shape by hand (thank goodness). I made the cow as a drawing in Figma, then exported it as an SVG.</p>
+                <p>The important part is grouping anything you want to animate separately. For example, I grouped all of the cow's spots because I wanted to change their color together.</p>
+                <p>Illustrator preserves groups neatly when you place them on separate layers. In Figma, select the frame and ask the agent to “generate grouped SVG code.” Once a group has a name, CSS or JavaScript can find it and change it.</p>
+            </div>
+
+            <div class="code-example" aria-label="A simple grouped SVG interaction example">
+                <div class="code-block">
+                    <h2>Grouped SVG</h2>
+                    <pre><code>&lt;g id="cow-spots" fill="brown"&gt;
+  &lt;path d="..." /&gt;
+  &lt;path d="..." /&gt;
+&lt;/g&gt;</code></pre>
+                </div>
+
+                <div class="code-block">
+                    <h2>JavaScript</h2>
+                    <pre><code>const spots =
+  document.querySelector("#cow-spots");
+
+spots.addEventListener("click", () =&gt; {
+  spots.setAttribute("fill", "blue");
+});</code></pre>
+                </div>
+            </div>
+
+            <a class="back-link" href="index.html#changing-parts">← Back to the cow</a>
+        </section>
+    </main>
+</body>
+</html>
